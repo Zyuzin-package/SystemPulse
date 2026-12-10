@@ -1,0 +1,9 @@
+system-pulse:
+  url: http://localhost:8082
+  service-name: target-service
+  environment: local
+  version: 1.0-SNAPSHOT
+target-service:
+  random-errors:
+    enabled: true
+    delay: 15s

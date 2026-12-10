@@ -3,6 +3,7 @@ package org.syspulse.lib.core;
 import ch.qos.logback.classic.spi.ILoggingEvent;
 import ch.qos.logback.classic.spi.ThrowableProxyUtil;
 import org.syspulse.model.RawLogEvent;
+import org.syspulse.model.ServiceInfo;
 
 import java.time.Instant;
 import java.time.OffsetDateTime;
@@ -32,18 +33,6 @@ public class ConsoleErrorLogHandler implements ErrorLogHandler {
                 ? null
                 : ThrowableProxyUtil.asString(event.getThrowableProxy());
 
-        System.out.printf(
-                "SystemPulse captured ERROR%n" +
-                        "  timestamp: %s%n" +
-                        "  logger: %s%n" +
-                        "  message: %s%n" +
-                        "  mdc: %s%n",
-                Instant.ofEpochMilli(event.getTimeStamp()),
-                event.getLoggerName(),
-                event.getFormattedMessage(),
-                event.getMDCPropertyMap()
-        );
-
         if (stackTrace != null) {
             System.out.println(stackTrace);
         }
@@ -52,9 +41,11 @@ public class ConsoleErrorLogHandler implements ErrorLogHandler {
                 .eventId(UUID.randomUUID())
                 .occurredAt(OffsetDateTime.ofInstant(Instant.ofEpochMilli(event.getTimeStamp()), ZoneOffset.UTC))
                 .level(event.getLevel().toString())
-                .serviceName(serviceName)
-                .environment(environment)
-                .serviceVersion(serviceVersion)
+                .service(ServiceInfo.builder()
+                        .name(serviceName)
+                        .environment(environment)
+                        .version(serviceVersion)
+                        .build())
                 .logger(event.getLoggerName())
                 .message(event.getFormattedMessage())
                 .exceptionClass(event.getThrowableProxy() == null ? null : event.getThrowableProxy().getClassName())

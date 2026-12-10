@@ -3,7 +3,7 @@ info:
   title: SystemPulse API
   version: 1.0.0
 paths:
-  /api/system-pulse/logs:
+  /api/systempulse/v1/logs:
     post:
       operationId: receiveRawLogEvent
       tags:
@@ -25,9 +25,7 @@ components:
         - eventId
         - occurredAt
         - level
-        - serviceName
-        - environment
-        - serviceVersion
+        - service
         - logger
         - message
       properties:
@@ -39,12 +37,8 @@ components:
           format: date-time
         level:
           type: string
-        serviceName:
-          type: string
-        environment:
-          type: string
-        serviceVersion:
-          type: string
+        service:
+          $ref: '#/components/schemas/ServiceInfo'
         logger:
           type: string
         message:
@@ -56,4 +50,17 @@ components:
         traceId:
           type: string
         errorCode:
+          type: string
+    ServiceInfo:
+      type: object
+      required:
+        - name
+        - environment
+        - version
+      properties:
+        name:
+          type: string
+        environment:
+          type: string
+        version:
           type: string

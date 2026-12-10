@@ -13,14 +13,15 @@ public class SystemPulseLogClient {
 
     public SystemPulseLogClient(String systemPulseUrl) {
         ApiClient apiClient = new ApiClient();
-        apiClient.setBasePath(systemPulseUrl);
+        apiClient.updateBaseUri(systemPulseUrl);
         this.logEventsApi = new LogEventsApi(apiClient);
     }
 
     public void send(RawLogEvent event) {
         try {
-            logEventsApi.receiveRawLogEvent(event);
-        } catch (Exception ignored) {
+             logEventsApi.receiveRawLogEvent(event);
+        } catch (Exception ex) {
+	        ex.printStackTrace();
             // TODO Поправить
 	        //      Ошибка отправки не должна прерывать работу приложения или рекурсивно попадать в appender.
         }
