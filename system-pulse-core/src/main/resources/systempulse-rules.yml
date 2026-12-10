@@ -1,0 +1,33 @@
+systempulse:
+  rules:
+    - id: target-service-demo-custom
+      match:
+        exception-class: org.syspulse.targetserver.utils.exception.DemoCustomException
+        service: target-service
+      priority: P1
+      notify: true
+      removed: false
+    - id: illegal-argument
+      match:
+        exception-class: java.lang.IllegalArgumentException
+      priority: P4
+      notify: false
+      removed: false
+    - id: illegal-state
+      match:
+        exception-class: java.lang.IllegalStateException
+      priority: P3
+      notify: false
+      removed: false
+    - id: null-pointer
+      match:
+        exception-class: java.lang.NullPointerException
+      priority: P2
+      notify: true
+      removed: false
+    - id: connection-refused
+      match:
+        exception-class: java.net.ConnectException
+      priority: P2
+      notify: true
+      removed: false

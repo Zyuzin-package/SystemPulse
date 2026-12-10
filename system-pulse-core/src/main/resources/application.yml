@@ -1,6 +1,8 @@
 server:
   port: 8082
 spring:
+  config:
+    import: optional:classpath:systempulse-rules.yml
   datasource:
     url: ${SPRING_DATASOURCE_URL}
     username: ${SPRING_DATASOURCE_USERNAME}
